@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="info">
+      <p id="old">Old Paragraph</p>
+    </div>
+
+    <button onclick="replace()">Replace</button>
+
+    <script>
+      function replace() {
+        let info = document.getElementById("info");
+
+        let h1 = document.createElement("h1");
+
+        h1.textContent = "New Heading";
+
+        let old = document.getElementById("old");
+
+        info.replaceChild(h1, old);
+      }
+    </script>
+  </body>
+</html>
