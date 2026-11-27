@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Events</title>
+</head>
+<body>
+
+    <h2>JavaScript Keyboard Events</h2>
+
+    <input type="text" id="myInput" placeholder="Press any key">
+
+    <p id="result"></p>
+
+    <script>
+
+        let input = document.getElementById("myInput");
+        let result = document.getElementById("result");
+
+        // Key Down Event
+        input.onkeydown = function(event) {
+            result.innerHTML = "Key Pressed: " + event.key;
+        };
+
+        // Key Up Event
+        input.onkeyup = function(event) {
+            result.innerHTML = "Key Released: " + event.key;
+        };
+
+    </script>
+
+</body>
+</html>

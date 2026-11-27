@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Form Events</title>
+  </head>
+  <body>
+    <h2>JavaScript Form Events</h2>
+
+    <form id="myForm">
+      Name:
+      <input type="text" id="name" placeholder="Enter your name" required/>
+      <br /><br />
+
+      Email:
+      <input type="email" id="email" placeholder="Enter your email" required/>
+      <br /><br />
+
+      <input type="submit" value="Submit" />
+      <input type="reset" value="Reset" />
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+      let form = document.getElementById("myForm");
+      let name = document.getElementById("name");
+      let result = document.getElementById("result");
+
+      // Submit Event
+      form.onsubmit = function (event) {
+        event.preventDefault();
+        result.innerHTML = "Form Submitted Successfully!";
+      };
+
+      // Reset Event
+      form.onreset = function () {
+        result.innerHTML = "Form Reset Successfully!";
+      };
+
+      // Input Event
+      name.oninput = function () {
+        result.innerHTML = "You entered: " + name.value;
+      };
+
+      // Focus Event
+      name.onfocus = function () {
+        name.style.backgroundColor = "lightyellow";
+      };
+
+      // Blur Event
+      name.onblur = function () {
+        name.style.backgroundColor = "white";
+      };
+
+      // Change Event
+      name.onchange = function () {
+        alert("Name value changed!");
+      };
+    </script>
+  </body>
+</html>
