@@ -1,0 +1,42 @@
+<!--  Write the code to create and remove new list item into Unordered list 
+dynamically into JavaScript DOM. [5]  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Create Remove List</title>
+  </head>
+  <body>
+    <h1>List of Country</h1>
+    <ul id="list">
+      <li id="Nepal">Nepal</li>
+    </ul>
+    <button onclick="addList()">Add Country</button>
+    <button onclick="removeList()">Remove Country</button>
+
+    <script>
+      function addList() {
+        let list = document.getElementById("list");
+
+        let value = prompt("Enter Item: ").trim();
+
+        let newElement = document.createElement("li");
+        newElement.setAttribute("id", value);
+
+        newElement.textContent = value;
+
+        list.appendChild(newElement);
+      }
+
+      function removeList() {
+        let value = prompt("Which Item to Remove: ").trim();
+
+        let item = document.getElementById(value);
+        if (item && item.parentElement.id == "list") {
+          item.remove();
+        } else {
+          alert("Item not found!");
+        }
+      }
+    </script>
+  </body>
+</html>
