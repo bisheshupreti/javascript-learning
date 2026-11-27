@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Types of Event Handling</title>
+  </head>
+  <body>
+    <h2>JavaScript Event Handling</h2>
+
+    <button onclick="inlineEvent()">Inline Event</button>
+    <button id="btn2">DOM Property Event</button>
+    <button id="btn3">addEventListener Event</button>
+
+    <p id="result"></p>
+
+    <script>
+      // 1. Inline Event Handling
+      function inlineEvent() {
+        document.getElementById("result").textContent = "Inline Event Handling";
+      }
+
+      // 2. DOM Property Event Handling
+      let btn2 = document.getElementById("btn2");
+      btn2.onclick = function () {
+        document.getElementById("result").textContent =
+          "DOM Property Event Handling";
+      };
+
+      // 3. addEventListener() Event Handling
+      let btn3 = document.getElementById("btn3");
+      btn3.addEventListener("click", function () {
+        document.getElementById("result").textContent =
+          "addEventListener() Event Handling";
+      });
+    </script>
+  </body>
+</html>
