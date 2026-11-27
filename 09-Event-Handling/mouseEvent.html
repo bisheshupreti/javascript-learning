@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Mouse Events</title>
+  </head>
+  <body>
+    <h2>JavaScript Mouse Events</h2>
+
+    <div
+      id="box"
+      style="
+        width: 300px;
+        height: 150px;
+        background-color: lightblue;
+        text-align: center;
+        padding-top: 30px;
+      "
+    >
+      Perform Mouse Actions Here
+    </div>
+
+    <p id="result">Mouse Event Output</p>
+
+    <script>
+      let box = document.getElementById("box");
+      let result = document.getElementById("result");
+
+      // Click Event
+      box.onclick = function () {
+        result.innerHTML = "Mouse Clicked!";
+      };
+
+      // Double Click Event
+      box.ondblclick = function () {
+        result.innerHTML = "Mouse Double Clicked!";
+      };
+
+      // Mouse Over Event
+      box.onmouseover = function () {
+        result.innerHTML = "Mouse Pointer Entered!";
+      };
+
+      // Mouse Out Event
+      box.onmouseout = function () {
+        result.innerHTML = "Mouse Pointer Left!";
+      };
+
+      // Mouse Down Event
+      box.onmousedown = function () {
+        result.innerHTML = "Mouse Button Pressed!";
+      };
+
+      // Mouse Up Event
+      box.onmouseup = function () {
+        result.innerHTML = "Mouse Button Released!";
+      };
+
+      // Mouse Move Event
+      box.onmousemove = function () {
+        result.innerHTML = "Mouse Pointer Moving!";
+      };
+    </script>
+  </body>
+</html>
