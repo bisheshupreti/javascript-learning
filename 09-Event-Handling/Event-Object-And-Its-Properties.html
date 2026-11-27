@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Event Object</title>
+  </head>
+  <body>
+    <h2>JavaScript Event Object</h2>
+
+    <div id="parent" style="padding: 20px; background-color: lightblue">
+      Parent Element
+
+      <button id="btn">Click Me</button>
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+      let parent = document.getElementById("parent");
+
+      parent.addEventListener("click", function (event) {
+        document.getElementById("result").innerHTML =
+          "Event Type: " +
+          event.type +
+          "<br>" +
+          "Target: " +
+          event.target.tagName +
+          "<br>" +
+          "Current Target: " +
+          event.currentTarget.tagName +
+          "<br>" +
+          "Mouse X: " +
+          event.clientX +
+          "<br>" +
+          "Mouse Y: " +
+          event.clientY;
+
+        // event.target returns the element that originally triggered the event.
+        // If we click the button, it returns BUTTON.
+
+        // event.currentTarget returns the element to which the event handler is attached.
+        // Here, it returns DIV because the event listener is attached to the parent div.
+      });
+
+      // Keyboard Event
+      document.addEventListener("keydown", function (event) {
+        // event.key returns the key pressed on the keyboard.
+        alert("Key Pressed: " + event.key);
+      });
+    </script>
+  </body>
+</html>
