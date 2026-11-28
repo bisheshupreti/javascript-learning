@@ -1,0 +1,34 @@
+<form id="form">
+  <input type="checkbox" name="interest" value="Coding" /> Coding
+
+  <input type="checkbox" name="interest" value="Gaming" /> Gaming
+
+  <input type="checkbox" name="interest" value="Sports" /> Sports
+</form>
+
+<p id="selectedInterest"></p>
+
+<script>
+  function spe() {
+    let interests = [];
+    let selected = document.getElementsByName("interest");
+
+    for (let interest of selected) {
+      if (interest.checked) {
+        interests.push(interest.value);
+      }
+    }
+
+    let result = document.getElementById("selectedInterest");
+
+    result.innerHTML = interests.join("<br>");
+
+    // let selected = document.querySelectorAll('input[name="interest"]:checked');
+
+    // let interests = Array.from(selected).map((checkbox) => checkbox.value);
+
+    // console.log(interests);
+  }
+
+  document.getElementById("form").addEventListener("change", spe, false);
+</script>

@@ -1,0 +1,31 @@
+<form id="form">
+  <input type="radio" name="gender" value="Male" /> Male
+
+  <input type="radio" name="gender" value="Female" /> Female
+</form>
+
+<script>
+  function spe() {
+    let selected = document.getElementsByName("gender");
+
+    let gender = "";
+
+    for (let radio of selected) {
+      if (radio.checked) {
+        gender = radio.value;
+        break;
+      }
+    }
+
+    // OR
+    //   let selected = document.querySelector(
+    //     'input[name="gender"]:checked');
+
+    // let gender = selected ? selected.value : "";
+    //
+    
+    console.log(gender);
+  }
+
+  document.getElementById("form").addEventListener("change", spe, false);
+</script>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Information</title>
+  </head>
+  <body>
+    <h2>Student Form</h2>
+
+    <form id="studentForm">
+      Name:
+      <input type="text" id="name" />
+      <br /><br />
+
+      Age:
+      <input type="number" id="age" />
+      <br /><br />
+
+      Course:
+      <select id="course">
+        <option value="BCA">BCA</option>
+        <option value="BIT">BIT</option>
+        <option value="BIM">BIM</option>
+        <option value="CSIT">CSIT</option>
+      </select>
+      <br /><br />
+
+      <button type="button" onclick="displayData()">Display Information</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+      function displayData() {
+        let name = document.getElementById("name").value;
+
+        let age = Number(document.getElementById("age").value);
+
+        let course = document.getElementById("course").value;
+
+        document.getElementById("result").textContent =
+          "Name: " + name + ", Age: " + age + ", Course: " + course;
+      }
+    </script>
+  </body>
+</html>
