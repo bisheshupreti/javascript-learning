@@ -1,0 +1,81 @@
+<!-- RUN ON SERVER -->
+<!doctype html>
+<html>
+  <head>
+    <title>Cookie Example</title>
+  </head>
+  <body>
+    <h2>Remember Username</h2>
+
+    <input type="text" id="username" placeholder="Enter your username" />
+
+    <button onclick="saveCookie()">Save</button>
+    <button onclick="deleteCookie()">Delete</button>
+
+    <p id="result"></p>
+
+    <script>
+      // Save username in cookie
+      function saveCookie() {
+        let username = document.getElementById("username").value;
+
+        if (username.trim() === "") {
+          alert("Please enter username");
+          return;
+        }
+
+        let date = new Date();
+        date.setDate(date.getDate() + 7);
+
+        document.cookie =
+          "username=" +
+          encodeURIComponent(username) +
+          "; expires=" +
+          date.toUTCString() +
+          "; path=/; SameSite=Lax";
+
+        displayCookie();
+      }
+
+      // Read username from cookie
+      function getCookie(name) {
+        let cookies = document.cookie.split("; ");
+
+        for (let cookie of cookies) {
+          let index = cookie.indexOf("=");
+
+          let key = cookie.substring(0, index);
+          let value = cookie.substring(index + 1);
+
+          if (key === name) {
+            return decodeURIComponent(value);
+          }
+        }
+
+        return null;
+      }
+
+      // Display saved username
+      function displayCookie() {
+        let username = getCookie("username");
+
+        if (username !== null) {
+          document.getElementById("result").textContent = "Welcome " + username;
+        } else {
+          document.getElementById("result").textContent = "No username saved";
+        }
+      }
+
+      // Delete username cookie
+      function deleteCookie() {
+        document.cookie =
+          "username=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax";
+
+        displayCookie();
+      }
+
+      // Display cookie when page loads
+      displayCookie();
+    </script>
+  </body>
+</html>

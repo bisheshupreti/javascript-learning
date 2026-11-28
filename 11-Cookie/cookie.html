@@ -1,0 +1,72 @@
+<!-- RUN ON SERVER -->
+<!doctype html>
+<html>
+  <head>
+    <title>JavaScript Cookie</title>
+  </head>
+  <body>
+    <h2>JavaScript Cookie Management</h2>
+
+    <!-- Input for Cookie Name -->
+    Cookie Name:
+    <input type="text" id="cname" />
+    <br /><br />
+
+    <!-- Input for Cookie Value -->
+    Cookie Value:
+    <input type="text" id="cvalue" />
+    <br /><br />
+
+    <!-- Buttons -->
+    <button onclick="createCookie()">Create Cookie</button>
+
+    <button onclick="readCookie()">Read Cookie</button>
+
+    <button onclick="updateCookie()">Update Cookie</button>
+
+    <button onclick="deleteCookie()">Delete Cookie</button>
+
+    <p id="result"></p>
+
+    <script>
+      // 1. Create Cookie
+      function createCookie() {
+        let name = document.getElementById("cname").value;
+        let value = document.getElementById("cvalue").value;
+
+        document.cookie = name + "=" + value + "; max-age=3600; path=/";
+
+        document.getElementById("result").innerHTML =
+          "Cookie Created Successfully!";
+      }
+
+      // 2. Read Cookie
+      function readCookie() {
+        let cookies = document.cookie;
+
+        document.getElementById("result").innerHTML = "Cookies: " + cookies;
+      }
+
+      // 3. Update Cookie
+      function updateCookie() {
+        let name = document.getElementById("cname").value;
+        let value = document.getElementById("cvalue").value;
+
+        document.cookie = name + "=" + value + "; max-age=3600; path=/";
+
+        document.getElementById("result").innerHTML =
+          "Cookie Updated Successfully!";
+      }
+
+      // 4. Delete Cookie
+      function deleteCookie() {
+        let name = document.getElementById("cname").value;
+
+        document.cookie = name + "=; max-age=0; path=/";
+
+        document.getElementById("result").innerHTML =
+          "Cookie Deleted Successfully!";
+      }
+    </script>
+  </body>
+</html>
