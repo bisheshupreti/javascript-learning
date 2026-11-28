@@ -1,0 +1,16 @@
+<div id="parent">
+  Parent
+  <button id="child">Click Me</button>
+</div>
+
+<script>
+  document.getElementById("parent").addEventListener("click", function (e) {
+    console.log("Parent clicked");
+  });
+
+  document.getElementById("child").addEventListener("click", function (e) {
+    console.log("Child clicked");
+
+    e.stopPropagation();
+  });
+</script>

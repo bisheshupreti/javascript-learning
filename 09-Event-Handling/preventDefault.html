@@ -1,0 +1,11 @@
+<!-- //Prevents the browser's default action. -->
+
+<a href="https://google.com" id="myLink"> Visit Google </a>
+
+<script>
+  document.getElementById("myLink").addEventListener("click", function (event) {
+    event.preventDefault();
+
+    alert("Navigation prevented!");
+  });
+</script>
