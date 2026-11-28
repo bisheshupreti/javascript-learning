@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Form Object Properties</title>
+  </head>
+  <body>
+    <h2>Form Object Properties</h2>
+
+    <form id="myForm" name="studentForm" action="submit.php" method="post">
+      Name:
+      <input type="text" name="studentName" />
+      <br /><br />
+
+      Email:
+      <input type="email" name="email" />
+      <br /><br />
+
+      Gender:
+      <input type="radio" name="gender" value="Male" /> Male
+      <input type="radio" name="gender" value="Female" /> Female <br /><br />
+
+      <input type="submit" value="Submit" />
+    </form>
+
+    <script>
+      // Access the form object
+      let form = document.getElementById("myForm");
+
+      // 1. Form ID
+      document.write("Form ID: " + form.id + "<br>");
+
+      // 2. Form Name
+      document.write("Form Name: " + form.name + "<br>");
+
+      // 3. Form Action
+      document.write("Form Action: " + form.action + "<br>");
+
+      // 4. Form Method
+      document.write("Form Method: " + form.method + "<br>");
+
+      // 5. Form Elements
+      document.write("Form Elements: <br><br>");
+
+      for (let element of form.elements) {
+        document.write(element.name + "<br>");
+      }
+
+      // 6. Form Length
+      document.write("Form Length: " + form.length);
+    </script>
+  </body>
+</html>
