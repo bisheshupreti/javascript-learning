@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Form Events</title>
+  </head>
+  <body>
+    <h2>Student Registration Form</h2>
+
+    <form id="myForm">
+      Name:
+      <input type="text" id="name" placeholder="Enter your name" />
+      <br /><br />
+
+      Email:
+      <input type="email" id="email" placeholder="Enter your email" />
+      <br /><br />
+
+      Gender:
+      <input type="radio" name="gender" value="Male" /> Male
+      <input type="radio" name="gender" value="Female" /> Female <br /><br />
+
+      Course:
+      <select id="course">
+        <option value="">Select Course</option>
+        <option value="BCA">BCA</option>
+        <option value="BBS">BBS</option>
+        <option value="BIT">BIT</option>
+      </select>
+      <br /><br />
+
+      <input type="submit" value="Submit" />
+      <input type="reset" value="Reset" />
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+      let form = document.getElementById("myForm");
+      let name = document.getElementById("name");
+      let email = document.getElementById("email");
+      let course = document.getElementById("course");
+      let result = document.getElementById("result");
+
+      // 1. Input Event
+      name.addEventListener("input", function () {
+        console.log("Name: " + name.value);
+      });
+
+      // 2. Change Event
+      course.addEventListener("change", function () {
+        console.log("Selected Course: " + course.value);
+      });
+
+      // 3. Submit Event
+      form.addEventListener("submit", function (event) {
+        // Prevent default form submission
+        event.preventDefault();
+
+        let gender = document.querySelector('input[name="gender"]:checked');
+
+        let selectedGender = gender ? gender.value : "Not selected";
+
+        result.innerHTML =
+          "Name: " +
+          name.value +
+          "<br>" +
+          "Email: " +
+          email.value +
+          "<br>" +
+          "Gender: " +
+          selectedGender +
+          "<br>" +
+          "Course: " +
+          course.value;
+      });
+
+      // 4. Reset Event
+      form.addEventListener("reset", function () {
+        result.innerHTML = "";
+        console.log("Form has been reset");
+      });
+    </script>
+  </body>
+</html>
